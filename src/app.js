@@ -37,7 +37,7 @@ app.get("/api/tasks/:id", (req, res) => {
 });
 
 app.post("/api/tasks", (req, res) => {
-  const { title } = req.body;
+  const { title, priority } = req.body;
 
   if (!title || title.trim() === "") {
     return res.status(400).json({
@@ -45,7 +45,7 @@ app.post("/api/tasks", (req, res) => {
     });
   }
 
-  const task = createTask(title.trim());
+  const task = createTask(title.trim(), priority);
 
   res.status(201).json(task);
 });

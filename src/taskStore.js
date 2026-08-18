@@ -21,11 +21,12 @@ function getTaskById(id) {
   return tasks.find((task) => task.id === Number(id));
 }
 
-function createTask(title) {
+function createTask(title, priority = "medium") {
   const task = {
     id: nextId++,
     title,
     completed: false,
+    priority,
   };
 
   tasks.push(task);

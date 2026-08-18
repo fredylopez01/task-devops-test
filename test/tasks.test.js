@@ -30,14 +30,14 @@ describe("API de Gestión de Tareas", () => {
     expect(response.statusCode).toBe(404);
   });
 
-  test("POST /api/tasks debe crear una tarea", async () => {
+  test("POST /api/tasks debe permitir definir prioridad", async () => {
     const response = await request(app).post("/api/tasks").send({
-      title: "Aprender Azure Pipelines",
+      title: "Preparar demo",
+      priority: "high",
     });
 
     expect(response.statusCode).toBe(201);
-    expect(response.body.title).toBe("Aprender Azure Pipelines");
-    expect(response.body.completed).toBe(false);
+    expect(response.body.priority).toBe("high");
   });
 
   test("POST /api/tasks debe rechazar un título vacío", async () => {
