@@ -15,7 +15,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({
     message: "API de Gestión de Tareas",
-    version: "1.0.0",
+    version: "1.1.0",
+    status: "running",
   });
 });
 
