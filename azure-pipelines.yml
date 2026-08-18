@@ -1,0 +1,27 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    displayName: "Instalar Node.js"
+    inputs:
+      versionSpec: "20.x"
+
+  - script: npm ci
+    displayName: "Instalar dependencias"
+
+  - script: npm test -- --ci
+    displayName: "Ejecutar pruebas"
+
+  - script: npm run build
+    displayName: "Construir proyecto"

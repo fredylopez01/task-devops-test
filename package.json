@@ -1,0 +1,25 @@
+{
+  "name": "trabajo-campo-azure",
+  "version": "1.0.0",
+  "description": "Proyecto de demostración para Azure DevOps",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "jest --runInBand",
+    "build": "node -e \"console.log('Build completado correctamente')\""
+  },
+  "keywords": [
+    "nodejs",
+    "azure-devops",
+    "ci-cd"
+  ],
+  "author": "Equipo Trabajo de Campo",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "supertest": "^7.2.2"
+  }
+}
